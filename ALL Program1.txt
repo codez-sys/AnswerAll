@@ -1,0 +1,795 @@
+1.Forward
+
+#include<stdio.h>
+#include<conio.h>
+void main(){
+
+int n,i,j;
+float x[10],y[10][10],xi,h,u,result,term=1;
+clrscr();
+
+printf("Enter number of data point:");
+scanf("%d",&n);
+
+printf("Enter X value:\n");
+for(i=0;i<n;i++){
+	scanf("%f",&x[i]);
+}
+
+printf("Enter Y value:\n");
+for(i=0;i<n;i++){
+	scanf("%f",&y[i][0]);
+}
+
+for(j=1;j<n;j++){
+	for(i=0;i<n-j;i++){
+		y[i][j]=y[i+1][j-1] - y[i][j-1];
+	}
+}
+
+printf("Enter value of x to interpolation:");
+scanf("%f",&xi);
+
+h=x[i]-x[0];
+u=(xi-x[0])/h;
+
+result=y[0][0];
+
+for(i=1;i<n;i++){
+	term = term * (u-(i-1))/i;
+
+	result = result + term * y[0][i];
+}
+
+printf("Interpolated value at %.2f = %.4f\n",xi,result);
+
+getch();
+}
+
+------------------------------------------------------------------------------------------
+
+2. Backward 
+
+#include<stdio.h>
+#include<conio.h>
+void main(){
+
+int n,i,j;
+float x[10],y[10][10],xi,h,v,result,term=1;
+clrscr();
+
+printf("Enter number of data point:");
+scanf("%d",&n);
+
+printf("Enter X value:\n");
+for(i=0;i<n;i++){
+	scanf("%f",&x[i]);
+}
+
+printf("Enter Y value:\n");
+for(i=0;i<n;i++){
+	scanf("%f",&y[i][0]);
+}
+
+for(j=1;j<n;j++){
+	for(i=n-1;i>=j;i--){
+		y[i][j]=y[i][j-1] - y[i-1][j-1];
+	}
+}
+
+printf("Enter value of x to interpolation:");
+scanf("%f",&xi);
+
+h=x[i]-x[0];
+v=(xi-x[n-1])/h;
+
+result=y[n-1][0];
+
+for(i=1;i<n;i++){
+	term = term * (v+(i-1))/i;
+
+	result = result + term * y[n-1][i];
+}
+
+printf("Interpolated value at %.2f = %.4f\n",xi,result);
+
+getch();
+}
+
+-------------------------------------------------------------------------------------------
+3. Lagrange
+
+#include<stdio.h>
+#include<conio.h>
+void main(){
+
+int n,i,j;
+float x[10],y[10],xp,yp=0,p;
+clrscr();
+
+printf("Enter number of data point:");
+scanf("%d",&n);
+
+printf("Enter X value:\n");
+for(i=0;i<n;i++){
+	scanf("%f",&x[i]);
+}
+
+printf("Enter Y value:\n");
+for(i=0;i<n;i++){
+	scanf("%f",&y[i]);
+}
+
+printf("Enter value X To Find Y: ");
+scanf("%f",&xp);
+
+for(i=0;i<n;i++){
+	p=1;
+	for(j=0;j<n;j++){
+		if(i!=j){
+			p=p*(xp-x[j])/(x[i]-x[j]);
+		}
+	}
+	yp=yp+p*y[i];
+}
+
+
+printf("\n\nInterpolated Value At X = %.2f Is Y = %.4f\n",xp,yp);
+
+getch();
+}
+
+-------------------------------------------------------------------------------------------
+
+4. Trapezoidal 
+
+#include<stdio.h>
+#include<math.h>
+
+float f(float x){
+	return 1.0/sqrt((1 + x*x));
+}
+
+void main(){
+	float a,b,h,sum=0.0,integral;
+	int n,i;
+
+	clrscr();
+
+	printf("Enter Lower Limit (A) : ");
+	scanf("%f",&a);
+
+	printf("Enter Upper Limit (B) : ");
+	scanf("%f",&b);
+
+	printf("Enter Number Of Intervals (N): ");
+	scanf("%d",&n);
+
+	h=(b-a)/n;
+
+	sum = f(a) + f(b);
+	for(i=1;i<n;i++){
+		float x = a+i*h;
+		sum += 2*f(x);
+	}
+
+	integral = (h/2) * sum;
+
+	printf("Value Of Integral = %f\n",integral);
+
+	getch();
+
+}
+
+-------------------------------------------------------------------------------------------
+
+5. Sim 1/3
+
+#include <stdio.h>
+#include <math.h>
+
+double f(double x) {
+    return exp(x);
+}
+
+double simpsons_one_third(double a, double b, int n)
+{
+	int i;
+	double h, sum,x;
+	h = (b - a) / n;
+
+	sum = f(a) + f(b);
+
+    for (i = 1; i < n; i++){
+	    x = a + i * h;
+
+	if (i % 2 == 0) {
+	    sum += 2 * f(x);
+	} else {
+	    sum += 4 * f(x);
+	}
+    }
+
+    return (h / 3.0) * sum;
+}
+
+void main() {
+    double a, b, result;
+    int n,i;
+    clrscr();
+
+
+    printf("Enter lower limit a: ");
+    scanf("%lf", &a);
+
+    printf("Enter upper limit b: ");
+    scanf("%lf", &b);
+
+    printf("Enter number of sub-intervals n : ");
+    scanf("%d", &n);
+
+    result = simpsons_one_third(a, b, n);
+    printf("Approximate value of the integral: %lf\n", result);
+
+
+    getch();
+}
+
+-------------------------------------------------------------------------------------------
+
+6.Sim 3/8
+
+#include <stdio.h>
+#include <math.h>
+
+double f(double x) {
+    return sqrt(x);
+}
+
+double simpsons_three_eighth(double a, double b, int n) {
+    double h, sum;
+    int i;
+    h = (b - a) / n;
+
+    sum = f(a) + f(b);
+
+    for (i = 1; i < n; i++)
+    {
+	double x = a + i * h;
+
+	if (i % 3 == 0) {
+	    sum += 2 * f(x);
+	}
+	else {
+	    sum += 3 * f(x);
+	}
+    }
+
+    return (3 * h / 8) * sum;
+}
+
+void main() {
+    double a, b, result;
+    int n;
+    clrscr();
+
+
+    printf("Enter lower limit a: ");
+    scanf("%lf", &a);
+
+    printf("Enter upper limit b: ");
+    scanf("%lf", &b);
+
+    printf("Enter number of sub-intervals n (must be multiple of 3): ");
+    scanf("%d", &n);
+
+
+
+
+    result = simpsons_three_eighth(a, b, n);
+    printf("\nApproximate value of the integral = %lf\n", result);
+
+    getch();
+}
+
+-------------------------------------------------------------------------------------------
+
+7..  Euler method
+
+#include<stdio.h>
+#include<math.h>
+
+
+float f(float x, float y)
+{
+    return (y - x) / (y + x);
+}
+
+int main()
+{
+    float x0, y0, xn, h, x1, y1;
+    int i = 0, n;
+
+    printf("Enter x0, y0, h and xn: ");
+    scanf("%f %f %f %f", &x0, &y0, &h, &xn);
+   
+    n = (xn - x0) / h;
+
+    printf("\n------ EULER METHOD ------\n");
+    printf("i\t   x\t     y\n");
+
+    printf("%d\t %.4f\t %.4f\n", i, x0, y0);
+
+
+    for (i = 1; i <= n; i++) // 1<=5 2,3,4,5
+    {
+        y1 = y0 + h * f(x0, y0);
+
+        x1 = x0 + h;
+       
+        printf("%d\t %.4f\t %.4f\n", i, x1, y1);
+       
+        x0 = x1;
+       
+
+        y0 = y1;
+       
+
+
+    }
+
+    printf("\nFinal value at x = %.4f is y = %.4f\n", x1, y1);
+    
+    return 0;
+}
+
+
+-------------------------------------------------------------------------------------------
+
+8.Linear
+
+#include <stdio.h>
+#include<conio.h>
+void main() {
+    float x0, y0, x1, y1, x, y;
+
+    printf("Enter first point (x0 y0): ");
+    scanf("%f %f", &x0, &y0);
+   
+
+    printf("Enter second point (x1 y1): ");
+    scanf("%f %f", &x1, &y1);
+   
+    printf("Enter x to find y: ");
+    scanf("%f", &x);
+   
+    y = y0 + (x - x0)*(y1 - y0)/(x1 - x0);
+   
+    printf("Interpolated value: y = %.2f\n", y);
+    getch();
+}
+
+-------------------------------------------------------------------------------------------
+
+9. Runge-Kutta 4th Order
+
+#include <stdio.h>
+
+float f(float x, float y)
+{
+    return x + y;
+}
+
+int main()
+{
+    float x, y, h, xn;
+    float k1, k2, k3, k4;
+
+    printf("Enter initial x: ");
+    scanf("%f", &x);
+
+    printf("Enter initial y: ");
+    scanf("%f", &y);
+
+    printf("Enter step size: ");
+    scanf("%f", &h);
+
+    printf("Enter final x: ");
+    scanf("%f", &xn);
+
+    printf("\nX\tY\n");
+
+    while (x < xn)
+    {
+        k1 = h * f(x, y);
+        k2 = h * f(x + h/2, y + k1/2);
+        k3 = h * f(x + h/2, y + k2/2);
+        k4 = h * f(x + h, y + k3);
+
+        y = y + (k1 + 2*k2 + 2*k3 + k4) / 6;
+        x = x + h;
+
+        printf("%.2f\t%.4f\n", x, y);
+    }
+
+    return 0;
+}
+
+-------------------------------------------------------------------------------------------
+
+10. Bisection
+
+#include<stdio.h>
+#include<conio.h>
+#include<math.h>
+#define e 0.001
+#define f(x) x*x-3
+
+
+int main()
+{
+	float x0, x1, x2;
+	float f0, f1, f2;
+	int i=0;
+	clrscr();
+	printf("Enter values of x0 and x1:");
+	scanf("%f %f", &x0,&x1);
+
+	f0 = f(x0); 
+	f1 = f(x1); 
+	if((f0<0 && f1<0) || (f0>0 && f1>0))
+	{
+		printf("Invalid Roots");
+	}
+	else
+	{
+		do
+		{
+			x2=(x0+x1)/2;             
+       
+
+			f2=f(x2);
+
+            if(f0*f2<0)
+			{
+			x1=x2;
+                	f1=f2;
+			}
+		else
+			{
+		       	x0=x2;
+                	f0=f2;
+                
+			}
+			i++;
+			printf("no. of iteration %d",i);
+			printf("root= %f", x2);			
+printf("Value of function =%f\n",f2);
+		}while(fabs(f2)>e);   
+	}
+return 0;
+ }
+
+----------------------------------------------------------------------------------
+11. seidal
+
+#include <stdio.h>
+#include <conio.h>
+
+
+int main() {
+    float x1,y1,z1,d1;
+    float x2,y2,z2,d2;
+    float x3,y3,z3,d3;
+    float x0 , y0 , z0; 
+    float x, y, z;
+    int i, n;
+
+    printf("Enter coefficients for equation 1 (x1 y1 z1 d1):\n");
+    scanf("%f %f %f %f", &x1, &y1, &z1, &d1);
+   
+    printf("Enter coefficients for equation 2 (x2 y2 z2 d2):\n");
+    scanf("%f %f %f %f", &x2, &y2, &z2, &d2);
+
+    printf("Enter coefficients for equation 3 (x3 y3 z3 d3):\n");
+    scanf("%f %f %f %f", &x3, &y3, &z3, &d3);
+    
+
+    printf("Enter initial guesses (x0 y0 z0):\n");
+    scanf("%f %f %f", &x0, &y0, &z0);
+    
+
+    printf("Enter number of iterations:\n");
+    scanf("%d", &n);
+   
+
+        
+    for (i = 1; i <= n; i++) {
+        x = (d1 - y1*y0 - z1*z0) / x1;
+        
+
+        y = (d2 - x2*x - z2*z0) / y2; 
+        
+
+        z = (d3 - x3*x - y3*y) / z3;          
+
+        printf("Iteration %d: x = %.4f, y = %.4f, z = %.4f\n", i, x, y, z);
+
+        x0 = x;
+        y0 = y;
+        z0 = z;
+    }
+
+    printf("\nFinal Approxim ation: x = %.4f, y = %.4f, z = %.4f\n", x, y, z);
+
+    return 0;
+}
+
+
+-----------------------------------------------------------------------------
+12. jacobi
+
+#include <stdio.h>
+#include<conio.h>
+void main() {
+    float x1,y1,z1,d1;
+    float x2,y2,z2,d2;
+    float x3,y3,z3,d3;
+    float x0, y0, z0; 
+    float x, y, z;
+    int i, n;
+
+    printf("Enter coefficients for equation 1 (x1 y1 z1 d1):\n");
+    scanf("%f %f %f %f", &x1, &y1, &z1, &d1);
+    
+
+    printf("Enter coefficients for equation 2 (x2 y2 z2 d2):\n");
+    scanf("%f %f %f %f", &x2, &y2, &z2, &d2);
+    
+    printf("Enter coefficients for equation 3 (x3 y3 z3 d3):\n");
+    scanf("%f %f %f %f", &x3, &y3, &z3, &d3);
+    
+    printf("Enter initial guesses (x0 y0 z0):\n");
+    scanf("%f %f %f", &x0, &y0, &z0);
+    
+
+    printf("Enter number of iterations:\n");
+    scanf("%d", &n);
+   
+
+  
+
+    for(i=1; i<=n; i++) 
+    {
+        x = (d1 - y1*y0 - z1*z0) / x1;
+
+        y = (d2 - x2*x0 - z2*z0) / y2;
+     
+        z = (d3 - x3*x0 - y3*y0) / z3;
+       
+        printf("Iteration %d: x = %.4f  y = %.4f  z = %.4f\n", i, x, y, z);
+
+
+        x0 = x;
+        y0 = y;
+        z0 = z;
+       
+    }
+
+    printf("\nFinal Approximation: x = %.4f, y = %.4f, z = %.4f\n", x, y, z);
+
+    getch();
+}
+
+--------------------------------------------------------------------------------
+13. gauss
+
+#include <stdio.h>
+#include<conio.h>
+void main() {
+    int i, j, k, n;
+    float a[10][10], ratio, x[10];
+
+       printf("Enter number of equations: ");
+    scanf("%d", &n); //3
+
+    
+    printf("Enter the augmented matrix row-wise:\n");
+    for(i = 0; i < n; i++) 
+     {
+        for(j = 0; j <= n; j++) 
+        {
+            scanf("%f", &a[i][j]); 
+         
+
+        }
+    }
+
+    
+    for(i = 0; i < n - 1; i++)   
+    { 
+        for(j = i + 1; j < n; j++)  
+        {
+            ratio = a[j][i] / a[i][i]; 
+            
+          
+            for(k = 0; k <= n; k++) 
+            {
+                a[j][k] -= ratio * a[i][k];  
+                
+               
+     
+            }
+        }
+    }
+
+    printf("\nUpper Triangular Matrix (UTM):\n");
+    for (i = 0; i < n; i++) 
+    {
+        for (j = 0; j <= n; j++) 
+        {
+            printf("%.4f\t", a[i][j]);
+        } 
+        printf("\n"); 
+    }
+    
+    x[n - 1] = a[n - 1][n] / a[n - 1][n - 1];
+   
+    for(i = n - 2; i >= 0; i--) 
+    {
+        x[i] = a[i][n];   
+        for(j = i + 1; j < n; j++) 
+        {
+            x[i] -= a[i][j] * x[j];  
+            
+        }           
+        x[i] /= a[i][i];                         
+    }
+
+    
+    printf("\nSolution:\n");
+    for(i = 0; i < n; i++) {
+        printf("x%d = %.2f\n", i + 1, x[i]);
+    }
+
+    getch();
+}
+
+
+
+------------------------------------------------------------------------
+
+14. SECANTT
+
+#include <stdio.h>
+#include <math.h>
+#define e 0.001
+#define f(x) (x*x*x - 5*x + 3)  
+int main()
+{
+    float x1, x2, x3, f1, f2, f3;
+    int i = 0;
+
+    printf("Enter starting values x1 and x2: ");
+    scanf("%f %f", &x1, &x2);
+  
+    do
+    {
+        f1 = f(x1);
+       
+        f2 = f(x2);
+       
+       
+        x3 = (x1*f2 - x2*f1) / (f2 - f1);
+
+
+
+
+ 
+
+        f3 = f(x3);
+       
+               printf("\nIteration %d", ++i);
+        
+	printf("\n x1 = %.4f,  x2 = %.4f", x1, x2);
+        
+        printf("\n f(x1) = %.4f, f(x2) = %.4f", f1, f2);
+       
+        printf("\n x3 = %.4f", x3);
+        
+        printf("\n f(x3) = %.4f\n", f3);
+        
+
+
+        x1 = x2;
+        
+
+        x2 = x3;
+     
+
+    } while (fabs(f3) > e);
+    
+    printf("\nFinal Root = %.4f\n", x3);
+
+    return 0;
+}
+
+----------------------------------------------------------------------------
+15. Raphson
+
+#include <stdio.h>
+#include <math.h>
+#include <conio.h>
+#define e 0.001           
+#define f(x) (x*x*x - x - 4)   
+#define fd(x) (3*x*x - 1)      
+
+
+
+void main()
+{
+    float a, b, x0, fx, fdx, next;
+    int i = 0;
+
+    clrscr();
+
+    
+    printf("Enter first value (a): ");
+    scanf("%f", &a); 
+    printf("Enter second value (b): ");
+    scanf("%f", &b); 
+
+    
+    if (f(a) * f(b) > 0)
+    {
+        printf("Root not found between %.2f and %.2f", a, b);
+        getch();
+        return;
+    }
+
+    
+    x0 = (a + b) / 2;
+    
+    printf("\nRoot lies between %.2f and %.2f", a, b);
+    
+    printf("\nStarting value x0 = %.4f\n", x0);
+  
+    
+    do
+    {
+        
+
+        fx = f(x0);     
+        
+
+        fdx = fd(x0);   
+        
+
+        next = x0 - (fx / fdx); 
+
+
+
+        printf("\nIteration %d:", ++i);
+       
+
+        printf("\n x = %.4f", x0);
+        
+        printf("\n f(x) = %.4f", fx);
+       
+        printf("\n f'(x) = %.4f", fdx);
+       
+        printf("\n Next x = %.4f\n", next);
+       
+        x0 = next;
+        
+
+    } while (fabs(fx) > e);
+
+
+
+    printf("\nFinal root = %.4f\n", x0);
+
+    getch();
+}
+
+
